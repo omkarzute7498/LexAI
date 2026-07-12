@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'Manrope', system-ui, sans-serif;
+  }
+  ::selection {
+    background-color: rgba(179, 68, 30, 0.35);
+  }
+  *:focus-visible {
+    outline: 2px solid #B3441E;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-ink-800/70 backdrop-blur-md border border-white/[0.06] shadow-glass;
+  }
+
+  /* The signature element: a "seal chip" — a stamp-like citation tag used
+     throughout the app for statute references (e.g. "BNS §303"). Its dotted
+     ring evokes an official Gazette rubber stamp without being literal. */
+  .seal-chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-mono
+           border border-dashed border-seal/50 text-seal-light bg-seal/[0.08];
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5
+           bg-seal text-paper-50 font-sans font-semibold text-sm
+           hover:bg-seal-light transition-colors duration-150
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5
+           text-paper-200/80 font-sans font-medium text-sm
+           hover:bg-white/5 transition-colors duration-150;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl bg-ink-700/60 border border-white/10 px-4 py-3
+           text-paper-100 placeholder:text-muted font-sans text-sm
+           focus:border-seal/50 focus:ring-1 focus:ring-seal/30 outline-none
+           transition-colors duration-150;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

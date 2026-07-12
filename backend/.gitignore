@@ -1,0 +1,23 @@
+# Auto-generated at first run / via ml scripts — never commit these
+ml/datasets/*.csv
+ml/trained_models/*.joblib
+vector_store/*.index
+vector_store/*.json
+vector_store/*.pkl
+vector_store/*.joblib
+knowledge_base/processed/
+database/*.db
+uploads/*
+!uploads/.gitkeep
+reports/*
+!reports/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# Env
+.env
